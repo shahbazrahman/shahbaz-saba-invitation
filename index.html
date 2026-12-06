@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shahbaz &amp; Saba · Daawat-e-Walima</title>
+<meta name="description" content="3rd February 2027 · Green Cottage, Kolkata">
+<meta name="theme-color" content="#0F2A24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shahbaz &amp; Saba · Daawat-e-Walima">
+<meta property="og:description" content="3rd February 2027 · Green Cottage, Kolkata">
+<!-- After hosting, set both image meta tags to the absolute HTTPS URL of couple.png. -->
+<meta property="og:image" content="couple.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shahbaz &amp; Saba · Daawat-e-Walima">
+<meta name="twitter:description" content="3rd February 2027 · Green Cottage, Kolkata">
+<meta name="twitter:image" content="couple.png">
+<link rel="icon" type="image/png" href="ss.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Elsie+Swash+Caps&amp;family=Italiana&amp;family=Pinyon+Script&amp;display=swap">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.3.28/dist/lenis.min.js"></script>
+<style>
+/* Palette and fonts · tweak here. */
+:root {
+  --ivory:#FBF7F0; --blush:#F4E9E0; --emerald:#0F2A24; --night:#0A191C;
+  --gold:#B8924A; --light-gold:#F1D58A; --bronze:#795621; --ink:#252923;
+  --foil:linear-gradient(112deg,var(--gold),var(--light-gold) 48%,var(--gold) 75%,var(--light-gold));
+  --display:"Italiana",Georgia,serif; --body:"Cormorant Garamond",Georgia,serif;
+  --greeting:"Elsie Swash Caps",var(--display);
+  --script:"Pinyon Script",cursive; --ui:system-ui,sans-serif;
+  --edge:max(1rem,env(safe-area-inset-left),env(safe-area-inset-right));
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cpath d='M44 4l9 18 19-6-6 19 18 9-18 9 6 19-19-6-9 18-9-18-19 6 6-19-18-9 18-9-6-19 19 6zM44 4v80M4 44h80M16 16l56 56m0-56L16 72' fill='none' stroke='%23B8924A' stroke-width='.8'/%3E%3C/svg%3E");
+}
+*,*::before,*::after { box-sizing:border-box }
+html { scroll-behavior:smooth }
+html.lenis { scroll-behavior:auto }
+body { margin:0; color:var(--ink); background:var(--emerald); font:500 1.25rem/1.4 var(--body); text-align:center }
+[hidden] { display:none!important }
+a { color:inherit }
+button { font:inherit; color:inherit; cursor:pointer }
+button,a { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+:focus-visible { outline:2px solid currentColor; outline-offset:5px }
+h1:focus { outline:none }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { font-family:var(--display); font-weight:400; line-height:1.02 }
+h2 { font-size:clamp(2.6rem,8vw,5.1rem) }
+h3 { font-size:clamp(2rem,5vw,3.1rem) }
+address { font-style:normal }
+.defs { position:absolute; width:0; height:0 }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.cap { font:500 .79rem/1.5 var(--ui); letter-spacing:.17em; text-transform:uppercase }
+.dark { color:var(--ivory); --metal:var(--light-gold) }
+.scene { position:relative; isolation:isolate; overflow:hidden; overflow:clip; --metal:var(--bronze) }
+.scene.dark { --metal:var(--light-gold) }
+.pattern::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--pattern); opacity:.055; pointer-events:none }
+.wrap { width:min(100%,67rem); margin-inline:auto }
+.section { padding:clamp(4rem,10vw,8rem) var(--edge) }
+.gold {
+  color:var(--light-gold); background:var(--foil) 0 50%/210% 100%;
+  background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  animation:shimmer 9s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,22%,100% { background-position:0 50% } 60% { background-position:100% 50% } }
+@media (forced-colors:active) { .gold { -webkit-text-fill-color:currentColor } }
+.flourish { display:block; width:min(17rem,78%); height:2rem; margin:0 auto 2.25rem; color:var(--metal) }
+/* Render the supplied emblem at its original proportions. */
+.monogram { display:block; max-width:100%; height:auto }
+.draw { stroke-dasharray:1; stroke-dashoffset:0; transition:stroke-dashoffset 1.4s cubic-bezier(.25,.65,.2,1) }
+.waiting .draw { stroke-dashoffset:1 }
+.reveal { transition:opacity .7s var(--delay,0ms),transform .85s var(--delay,0ms),filter .75s var(--delay,0ms) }
+.waiting .reveal { opacity:0; transform:translate(var(--from-x,0),var(--from-y,1.15rem)) }
+.waiting .soft { filter:blur(5px) }
+.waiting:focus-within .reveal { opacity:1; transform:none; filter:none }
+.progress { position:fixed; z-index:8; inset:0 0 auto; height:3px; pointer-events:none }
+.progress i { display:block; height:100%; background:var(--foil); transform:scaleX(0); transform-origin:left }
+.button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:3rem; gap:.55rem;
+  padding:.72rem 1.2rem; position:relative; overflow:hidden; border:1px solid var(--gold);
+  border-radius:.25rem; background:#F2E2BE; color:#27261F; text-decoration:none;
+  font:600 .8rem/1.1 var(--ui); box-shadow:0 4px 15px #B8924A25;
+  translate:var(--mx,0px) var(--my,0px); transition:translate .2s,background-color .2s,box-shadow .2s,scale .2s;
+}
+.button:hover,.button:focus-visible { background:#FAECCB; box-shadow:0 4px 21px #B8924A60 }
+.button:active { scale:.97 }
+.button:not(.outline):focus-visible { outline-color:var(--metal,var(--bronze)) }
+.button.outline { background:transparent; color:inherit }
+.button.outline:hover,.button.outline:focus-visible { background:#B8924A22 }
+.button svg { width:1.15rem; height:1.15rem }
+.ripple { position:absolute; width:.7rem; height:.7rem; border-radius:50%; background:currentColor; pointer-events:none; animation:ripple .62s ease-out both }
+@keyframes ripple { from { transform:translate(-50%,-50%) scale(0); opacity:.22 } to { transform:translate(-50%,-50%) scale(52); opacity:0 } }
+
+/* 0 · Envelope */
+.locked { overflow:hidden }
+.intro {
+  position:fixed; z-index:12; inset:0; overflow:auto; overscroll-behavior:contain; isolation:isolate;
+  display:grid; place-items:center; padding:4rem var(--edge);
+  background:radial-gradient(ellipse at 50% 43%,#254A40,var(--night) 78%);
+}
+.skip { position:absolute; top:max(.8rem,env(safe-area-inset-top)); right:var(--edge); padding:.8rem; font:500 .88rem var(--ui); text-underline-offset:.3em }
+.skip:hover { color:var(--light-gold) }
+.open-envelope { display:grid; justify-items:center; gap:1.35rem; border:0; background:none; padding:0; max-width:100%; color:var(--light-gold) }
+.open-envelope .cap { padding:.35rem .6rem }
+.open-envelope:focus-visible { outline:none }
+.open-envelope:focus-visible .cap { outline:1px solid currentColor; outline-offset:.24rem; border-radius:.15rem }
+.envelope {
+  position:relative; display:block; width:min(76vw,27rem); aspect-ratio:1.57;
+  border-radius:.3rem; background:linear-gradient(135deg,#D5B67B,#9F7644);
+  isolation:isolate; box-shadow:0 2rem 5rem #0008,0 0 4rem #C8A36620;
+  transition:scale .3s,box-shadow .3s;
+}
+.open-envelope:hover .envelope { scale:1.02; box-shadow:0 2rem 5rem #0009,0 0 4rem #C8A36655 }
+.open-envelope:active .envelope { scale:.98 }
+/* Fixed stacking keeps the letter above the flap and inside the front pocket. */
+.letter {
+  position:absolute; z-index:2; inset:4% 7% 3%; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-start; gap:.15rem; padding:clamp(.65rem,3vw,1.25rem) .5rem 0;
+  background:radial-gradient(ellipse at top,#FFFDF8,var(--ivory)); color:var(--bronze);
+  border:1px solid var(--gold); outline:1px solid #B8924A70; outline-offset:-7px;
+  border-radius:.14rem; box-shadow:0 .5rem 1.4rem #523E2B55; opacity:0;
+}
+.letter .monogram { width:clamp(2.7rem,15vw,5.25rem); flex:none }
+.letter-title { font:500 clamp(1.05rem,4.25vw,1.9rem)/1 var(--body) }
+.pocket,.flap,.seal { position:absolute; inset:0; border-radius:inherit }
+.pocket {
+  z-index:3;
+  background:linear-gradient(32deg,#E6CFA7 49.75%,transparent 50.25%),
+    linear-gradient(-32deg,#F2E0BF 49.75%,transparent 50.25%),#FBF0D9;
+  clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
+  box-shadow:inset 0 -1px #B8924A95;
+}
+.flap {
+  background:linear-gradient(150deg,#FFF8EA 18%,#E7CF9F 84%);
+  clip-path:polygon(0 0,100% 0,100% 6%,53% 65%,50% 67%,47% 65%,0 6%);
+  transform-origin:50% 0; z-index:1;
+}
+.seal {
+  inset:43% auto auto 50%; translate:-50% -10%; z-index:4;
+  width:clamp(3.65rem,16vw,6rem); aspect-ratio:1; display:grid; place-items:center;
+  border-radius:46% 52% 46% 52%; border:2px solid #C29A52;
+  background:radial-gradient(circle at 35% 25%,#FFEAB1,#C1954C 70%,#96682C);
+  color:#65461D; box-shadow:0 .25rem .5rem #76521F73,inset 0 0 0 4px #FFDE8B66;
+}
+.seal .monogram { width:73% }
+.crack { position:absolute; top:0; left:38%; width:29%!important; height:100%!important; opacity:0 }
+.opening { pointer-events:none; animation:dissolve .6s 1.92s both }
+.opening .crack { animation:crack .28s both }
+.opening .seal { animation:break-seal .52s .18s both }
+.opening .flap { animation:unfold .76s .32s cubic-bezier(.55,0,.22,1) both }
+.opening .letter { animation:lift-letter 1.15s .72s cubic-bezier(.18,.63,.24,1) both }
+.opening .open-envelope .cap { animation:dissolve .45s both }
+@keyframes crack { to { opacity:1 } }
+@keyframes break-seal { to { opacity:0; transform:translate(.3rem,1.05rem) rotate(13deg) scale(.92) } }
+@keyframes unfold { 100% { transform:scaleY(-.94) } }
+@keyframes lift-letter {
+  0% { opacity:0; transform:translateY(8%) }
+  19% { opacity:1 }
+  100% { opacity:1; transform:translateY(-62%) }
+}
+@keyframes dissolve { to { opacity:0 } }
+
+/* 1 · Hero */
+.hero {
+  background:radial-gradient(ellipse at 66% 54%,#25473E 0%,#132D2A 48%,#0A191C 94%);
+  min-height:100vh; min-height:100svh; display:grid; align-content:center;
+  padding:max(2.4rem,env(safe-area-inset-top)) var(--edge) max(2.6rem,env(safe-area-inset-bottom));
+}
+.hero::before { inset:-2rem 0 -3rem; transform:translateY(var(--texture-y,0px)) }
+.hero .frame { border-color:#D9B87550 }
+.hero .frame::after { border-color:#D9B87525 }
+.frame { position:absolute; inset:max(.6rem,env(safe-area-inset-top)) max(.58rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(.58rem,env(safe-area-inset-left)); border:1px solid #D9B87585; pointer-events:none }
+.frame::after { content:""; position:absolute; inset:.26rem; border:1px solid #D9B87542 }
+.corner { position:absolute; width:2.3rem; height:2.3rem; color:var(--light-gold); z-index:1 }
+.tl { top:0; left:0 } .tr { top:0; right:0; rotate:90deg }
+.br { bottom:0; right:0; rotate:180deg } .bl { bottom:0; left:0; rotate:270deg }
+.hero-inner {
+  position:relative; display:grid; justify-items:center; align-items:center; gap:clamp(1.25rem,5vw,2.3rem);
+  max-width:72rem; margin:auto; width:100%;
+}
+/* Portrait · open gold tracery and a transparent PNG share the same canvas. */
+.portrait {
+  position:relative; isolation:isolate; width:min(84vw,28rem,55svh); aspect-ratio:.92; margin:0;
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .35s ease-out;
+}
+.portrait::before {
+  content:""; position:absolute; inset:-7% -12% -2%; pointer-events:none;
+  background:radial-gradient(ellipse at 52% 44%,#E5BD7824,transparent 66%);
+}
+.portrait-art {
+  position:absolute; width:112%; height:112%; top:-6%; left:-6%; pointer-events:none;
+  color:#DBB97B; overflow:visible; transform:translateY(var(--portrait-art-y,0px));
+}
+.portrait-image {
+  position:absolute; inset:3% 0 -1%; transform:translateY(var(--portrait-y,0px));
+  -webkit-mask-image:linear-gradient(#000 75%,#000A 87%,transparent 100%);
+  mask-image:linear-gradient(#000 75%,#000A 87%,transparent 100%);
+}
+.portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0%; transform-origin:50% 13% }
+.ready .portrait img { animation:portrait 24s ease-in-out infinite alternate }
+@keyframes portrait { to { transform:scale(1.045) } }
+.hero-caption { position:relative; min-width:0; max-width:100%; padding-inline:.25rem; text-shadow:0 .17rem 1rem #061514 }
+.hero-lead {
+  display:grid; justify-items:center; gap:.45rem; margin:0 auto .82rem; color:#F3E5C7;
+}
+.hero-invited {
+  position:relative; isolation:isolate; color:var(--light-gold);
+  font:400 clamp(2.05rem,8.35vw,4.4rem)/1.08 var(--greeting);
+  letter-spacing:.004em;
+}
+.hero-invited::before {
+  content:""; position:absolute; z-index:-1; inset:-90% -30%; pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse,#EAC67A35 0%,#EAC67A1A 35%,transparent 68%);
+}
+.hero-reception {
+  max-width:29ch; color:var(--ivory); text-wrap:balance;
+  font:600 clamp(1.18rem,4.35vw,1.7rem)/1.14 var(--body);
+}
+.hero h1 {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap:.1em .19em; font-size:clamp(2.24rem,10.7vw,5.5rem); line-height:1;
+}
+.name { display:inline-block }
+.name-pair { display:inline-flex; align-items:center; gap:.15em }
+.amp { width:.72em; height:.85em; flex:none; color:var(--light-gold); overflow:visible }
+.hero-date {
+  display:flex; align-items:center; justify-content:center; gap:.62rem;
+  margin-top:.88rem; letter-spacing:.14em; color:#F4DFC0;
+}
+.hero-date::before,.hero-date::after {
+  content:""; flex:0 1 clamp(1rem,6vw,2.6rem); height:1px;
+  background:linear-gradient(90deg,transparent,#E0BE7E9C);
+}
+.hero-date::after { rotate:180deg }
+/* Let the gold light gather while the greeting is still, then raise it slowly. */
+.hero.unveiling {
+  --entrance-ease:cubic-bezier(.21,.64,.29,1);
+  --greeting-duration:2.62s;
+}
+.unveiling :is(.frame,.sway) { animation:hero-light .78s var(--entrance-ease) both }
+.unveiling .hero-caption { z-index:2 }
+.unveiling .hero-invited { animation:greeting-lift var(--greeting-duration) .12s both }
+.unveiling .hero-invited::before { animation:greeting-halo var(--greeting-duration) .12s ease-in-out both }
+.unveiling .hero-reception { animation:hero-line-in .5s 2.8s var(--entrance-ease) both }
+.unveiling .name { animation:name-in .51s 3.32s var(--entrance-ease) both }
+.unveiling .amp path { animation:amp-in .46s 3.45s var(--entrance-ease) both }
+.unveiling .name-pair .name { animation-delay:3.55s }
+.unveiling .hero-date { animation:hero-line-in .45s 4.1s var(--entrance-ease) both }
+.unveiling .portrait { animation:hero-light .55s 4.2s var(--entrance-ease) both }
+.unveiling .portrait-image { animation:hero-light .76s 4.34s var(--entrance-ease) both }
+.unveiling .scroll-cue { animation:hero-light .36s 5.12s both }
+.unveiling .scroll-cue:focus-visible { animation:none }
+@keyframes greeting-lift {
+  0% {
+    color:#F1D58A00;
+    transform:translate3d(var(--greeting-x),var(--greeting-y),0);
+    text-shadow:0 0 .55rem #F1D58A00,0 0 1.5rem #F1D58A00;
+    animation-timing-function:ease-out;
+  }
+  23%,39% {
+    color:var(--light-gold);
+    transform:translate3d(var(--greeting-x),var(--greeting-y),0);
+    text-shadow:0 0 .55rem #F1D58A64,0 0 1.5rem #F1D58A50;
+    animation-timing-function:cubic-bezier(.42,0,.36,1);
+  }
+  100% { color:var(--light-gold); transform:none; text-shadow:0 .17rem 1rem #061514 }
+}
+@keyframes greeting-halo {
+  0%,100% { opacity:0 }
+  26%,39% { opacity:1 }
+}
+@keyframes hero-light { from { opacity:0 } to { opacity:1 } }
+@keyframes hero-line-in {
+  from { opacity:0; transform:translateY(.4rem) }
+  to { opacity:1; transform:none }
+}
+@keyframes name-in {
+  from { clip-path:inset(0 100% 0 0); opacity:0; transform:translateY(.16em) }
+  to { clip-path:inset(0); opacity:1; transform:none }
+}
+@keyframes amp-in { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+.scroll-cue {
+  display:grid; justify-items:center; align-content:center; color:var(--light-gold); min-height:44px;
+  width:4rem; margin:.7rem auto 0; text-decoration:none; font:500 .7rem var(--ui); letter-spacing:.13em;
+}
+.scroll-cue:hover { color:white }
+.scroll-cue svg { width:1.2rem; height:1.2rem; animation:bounce 2s ease-in-out infinite }
+@keyframes bounce { 50% { transform:translateY(.28rem) } }
+.sway { position:absolute; z-index:-1; inset:0; pointer-events:none; transform:translateY(var(--lantern-y,0px)) }
+.lights { position:absolute; width:100%; height:auto; top:0; left:0; color:var(--light-gold); opacity:.64 }
+.hanging { position:absolute; top:0; width:clamp(1.5rem,6.4vw,4.5rem); color:var(--light-gold); opacity:.75; transform-origin:50% 0; animation:sway 6s ease-in-out infinite alternate }
+.hanging.left { left:8%; padding-top:1rem }
+.hanging.right { right:8%; padding-top:2.4rem; animation-delay:-3s }
+@keyframes sway { from { rotate:-5deg } to { rotate:5deg } }
+.dust { position:absolute; z-index:-1; inset:0; pointer-events:none; transform:translateY(var(--dust-y,0px)) }
+.dust i,.spark {
+  position:absolute; width:var(--size,3px); height:var(--size,3px); border-radius:50%;
+  background:var(--light-gold); box-shadow:0 0 .45rem #F1D58A99;
+}
+.dust i { left:var(--x); top:var(--y); opacity:0; animation:drift var(--duration) var(--phase) linear infinite }
+.dust .petal { width:8px; height:12px; border-radius:80% 20% 75% 25%; background:#E4AEAA; box-shadow:none }
+@keyframes drift { 0% { opacity:0; transform:translate3d(0,3rem,0) rotate(0) } 28%,58% { opacity:.48 } 100% { opacity:0; transform:translate3d(2.4rem,-5rem,0) rotate(120deg) } }
+.hero.out-of-view :is(.portrait img,.hanging,.dust i,.scroll-cue svg),
+.scene.out-of-view :is(.butterfly,.butterfly svg) { animation-play-state:paused }
+@media (max-width:45.99rem) and (max-height:37rem) {
+  .hero { padding-block:max(1.8rem,env(safe-area-inset-top)) max(1.6rem,env(safe-area-inset-bottom)) }
+  .hero-inner { gap:1rem }
+  .hero-lead { gap:.33rem; margin-bottom:.65rem }
+  .hero-invited { font-size:clamp(1.98rem,8.35vw,3.35rem) }
+  .hero-reception { font-size:1.13rem }
+  .portrait { width:min(82vw,47svh) }
+}
+@media (min-width:46rem) and (min-height:22rem) {
+  .hero-inner { grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); column-gap:3vw; padding-inline:clamp(1rem,5vw,4.5rem) }
+  .portrait { width:min(100%,33rem,62svh); aspect-ratio:.87 }
+  .hero h1 { flex-direction:column; gap:.03em; font-size:clamp(3.45rem,min(7.35vw,16svh),7.2rem); line-height:.94 }
+  .hero .amp { width:.58em }
+  .hero-date { margin-top:1.05rem }
+}
+
+/* 2–3 · Invitation and couple */
+.invitation-paper {
+  position:relative; isolation:isolate;
+  background:linear-gradient(175deg,var(--ivory) 0%,#FAF3EA 61%,#F6EBE0 100%);
+}
+.invite { padding-block-end:clamp(2.1rem,4.6vw,3.8rem) }
+.invite i { font-size:clamp(1.4rem,4.5vw,2.1rem) }
+.invite h2 { margin:.85rem 0 1rem; font-size:clamp(2.2rem,6.5vw,4.15rem) }
+.invite .invitation-copy { max-width:28ch; margin:auto; font-size:clamp(1.35rem,4vw,1.85rem) }
+.couple { padding-block-start:clamp(.45rem,1.6vw,1.45rem) }
+.couple-grid {
+  display:grid; justify-items:center; align-items:center; gap:.8rem;
+  max-width:62rem; padding:clamp(.9rem,3.2vw,2.5rem) clamp(.25rem,2vw,1.4rem);
+}
+.person {
+  min-width:0; width:min(100%,24rem); padding:.35rem clamp(.85rem,4vw,1.6rem) .55rem;
+  position:relative; border-inline-start:1px solid #B8924AAD; text-align:start;
+}
+.person::before {
+  content:""; position:absolute; inset-block-start:0; inset-inline-start:-3px;
+  width:5px; height:5px; background:var(--gold); rotate:45deg;
+}
+.person h3 {
+  margin:.28rem 0 .65rem; color:var(--emerald);
+  font-size:clamp(2.2rem,7.8vw,4.3rem); line-height:.98; text-wrap:balance;
+}
+.person p:last-child { max-width:29ch; font-size:clamp(1.12rem,3.8vw,1.33rem); line-height:1.23 }
+.person .cap { color:var(--bronze) }
+.groom { justify-self:start; --from-x:-1.15rem; --from-y:0 }
+.bride {
+  justify-self:end; text-align:end; border-inline-start:0; border-inline-end:1px solid #B8924AAD;
+  --from-x:1.15rem; --from-y:0;
+}
+.bride::before { inset-inline-start:auto; inset-inline-end:-3px }
+.bride p:last-child { margin-inline-start:auto }
+.joining {
+  display:flex; align-items:center; gap:.75rem; width:min(100%,13.5rem);
+  color:var(--bronze); line-height:1; font-size:1.55rem; padding:.75rem 0;
+}
+.joining::before,.joining::after {
+  content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#B8924A99);
+}
+.joining::after { rotate:180deg }
+@media (min-width:50rem) {
+  .couple-grid { grid-template-columns:minmax(0,1fr) 6.25rem minmax(0,1fr); gap:clamp(.75rem,2vw,1.7rem) }
+  .person h3 { font-size:clamp(2.5rem,4.45vw,4.3rem) }
+}
+
+/* One butterfly drifts through each scene, with its own direction and pace. */
+.butterfly {
+  position:absolute; z-index:1; display:block; width:clamp(1.2rem,4vw,2.15rem);
+  opacity:.77; color:#E8C68F; pointer-events:none;
+  animation:flight var(--flight-time,15s) var(--flight-delay,0s) ease-in-out infinite;
+  --flight-range:clamp(1.4rem,5.5vw,3.4rem);
+}
+.butterfly svg { display:block; width:100%; animation:flutter 1.9s ease-in-out infinite }
+.portrait-butterfly { top:22%; right:2%; --flight-range:1.45rem }
+.invite-butterfly { top:24%; left:clamp(1.25rem,9vw,10rem); color:#926749; --flight-time:17s; --flight-delay:-4s }
+.couple-butterfly { top:20%; right:clamp(1.4rem,10vw,11rem); color:#926749; --flight-time:19s; --flight-delay:-9s }
+.details-butterfly { top:19%; left:clamp(1.4rem,8vw,9rem); --flight-time:16s; --flight-delay:-5s }
+.venue-butterfly { top:26%; right:clamp(1.4rem,10vw,10rem); color:#A06B51; --flight-time:18s; --flight-delay:-7s }
+.rsvp-butterfly { top:15%; right:clamp(1.4rem,10vw,11rem); color:#9A7052; --flight-time:20s; --flight-delay:-11s }
+.footer-butterfly { top:42%; left:clamp(1.5rem,14vw,12rem); --flight-time:16s; --flight-delay:-3s }
+@keyframes flight {
+  0%,100% { transform:translate3d(0,0,0) rotate(-16deg) }
+  28% { transform:translate3d(calc(var(--flight-range) * -.4),-1.2rem,0) rotate(-8deg) }
+  55% { transform:translate3d(var(--flight-range),-1.95rem,0) rotate(20deg) }
+  79% { transform:translate3d(calc(var(--flight-range) * .65),.65rem,0) rotate(-23deg) }
+}
+@keyframes flutter {
+  0%,60%,100% { transform:scaleX(1) }
+  13%,37% { transform:scaleX(.32) }
+  23%,48% { transform:scaleX(.88) }
+}
+/* The bouquets slide inward first, then their petals unfold as the guest scrolls. */
+.side-flowers {
+  position:absolute; z-index:-1; inset:auto 0 .2rem;
+  height:clamp(5.9rem,20vw,12.5rem); pointer-events:none;
+  color:#866A4D; --petal:#C9828A; --petal-edge:#87525C;
+  --flower-travel:calc((1 - var(--flower-progress,1)) * 100%);
+  --petal-opening:clamp(.24,calc(var(--flower-progress,1) * 1.28 - .28),1);
+  opacity:calc(.83 * var(--flower-progress,1));
+}
+.side-flowers.gold-flowers { --petal:#D3A45E; --petal-edge:#8D642F }
+.dark .side-flowers {
+  color:#D2AC69; --petal:#D9AC73; --petal-edge:#A98352;
+  opacity:calc(.72 * var(--flower-progress,1));
+}
+.side-flower {
+  position:absolute; bottom:0; width:auto; height:100%;
+  transition:transform .16s ease-out;
+}
+.side-flower.left { left:clamp(.25rem,2.4vw,2.8rem); transform:translateX(calc(var(--flower-travel) * -1)) }
+.side-flower.right { right:clamp(.25rem,2.4vw,2.8rem); transform:translateX(var(--flower-travel)) scaleX(-1) }
+.opening-petals { transform-box:view-box; transform-origin:50% 50%; transform:scale(var(--petal-opening,1)) }
+@media (max-width:28rem) {
+  .side-flower { height:84% }
+}
+
+/* 4 · Details, countdown and calendar */
+.details { background:radial-gradient(ellipse at 50% 22%,#234C40,var(--emerald) 72%) }
+.details h2 { margin-bottom:1.9rem }
+.ticket {
+  position:relative; margin:0 auto 2rem; max-width:55rem; padding:1.65rem clamp(.9rem,4vw,2.7rem);
+  border:1px solid var(--gold); background:#0A211BC9; box-shadow:0 1rem 3rem #04110E50;
+}
+.ticket .frame { inset:.3rem; border-color:#D9B87550 }
+.ticket .frame::after { content:none }
+.ticket dl { display:grid }
+.ticket dl div { padding:.85rem .35rem }
+.ticket dl div+div { border-top:1px dashed #D9B87565 }
+.ticket dt { color:var(--light-gold) }
+.ticket dt svg,.motif { display:block; width:2.05rem; height:2.05rem; margin:0 auto .6rem; color:var(--metal) }
+.ticket dd { margin-top:.42rem; font-size:clamp(1.2rem,3vw,1.55rem); line-height:1.2 }
+.count { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(100%,30rem); margin:0 auto 1.55rem }
+.count div+div { border-left:1px solid #D9B87550 }
+.count dt { font:500 clamp(.62rem,1.8vw,.75rem)/1.4 var(--ui); letter-spacing:.04em }
+.count dd { color:var(--light-gold); font:500 clamp(1.75rem,7vw,3rem)/1.1 var(--body); font-variant-numeric:tabular-nums }
+.celebrate { margin:0 auto 1.55rem; color:var(--light-gold) }
+@media (min-width:42rem) {
+  .ticket dl { grid-template-columns:1.45fr 1fr 1fr }
+  .ticket dl div+div { border-top:0; border-left:1px dashed #D9B87565 }
+}
+
+/* 5–7 · Venue, RSVP and sign-off */
+.venue { background:var(--ivory) }
+.venue address { margin:.6rem auto 1.4rem; max-width:33ch; font-size:clamp(1.2rem,4vw,1.6rem) }
+.map {
+  display:block; width:min(100%,34rem); margin:0 auto 1.55rem; border:1px solid #AF8D55;
+  outline:1px solid #B8924A50; outline-offset:.25rem; border-radius:.25rem; background:#E8DCC5;
+}
+.pulse { transform-origin:240px 130px; animation:pulse 2.4s ease-out infinite }
+@keyframes pulse { from { transform:scale(.55); opacity:.85 } to { transform:scale(2.75); opacity:0 } }
+.rsvp { background:var(--blush) }
+.blessing { max-width:29ch; margin:0 auto 2.7rem; font-size:clamp(1.75rem,5.6vw,2.65rem); font-style:italic; line-height:1.19 }
+.word { display:inline-block; --from-y:.35rem }
+.rsvp h2 { margin-bottom:1.5rem }
+.contacts { display:grid; gap:1rem; justify-content:center; grid-template-columns:minmax(0,23rem) }
+.contact { padding:1.3rem .65rem; border-block:1px solid #B8924A80; background:#FFFBF380 }
+.contact h3 { font-size:clamp(1.55rem,4vw,2.2rem) }
+.contact p { margin:.35rem 0 .85rem; font-variant-numeric:tabular-nums }
+.actions { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center }
+@media (min-width:43rem) { .contacts { grid-template-columns:repeat(2,minmax(0,23rem)) } }
+.footer { background:radial-gradient(ellipse at 50% 10%,#245044,var(--night) 86%); padding-bottom:max(4.5rem,calc(2rem + env(safe-area-inset-bottom))) }
+.footer .script { color:var(--light-gold); font:400 clamp(2.5rem,8vw,4.35rem)/1.1 var(--script); margin:.6rem 0 .35rem }
+.footer-mark {
+  display:grid; place-items:center; width:min(100%,10rem); margin:.85rem auto;
+  padding:.78rem; border:1px solid #B8924A80; border-radius:50%; background:var(--ivory);
+}
+.footer-mark .monogram { width:100% }
+.footer .cap { color:var(--light-gold) }
+.music {
+  position:fixed; z-index:7; bottom:max(.95rem,env(safe-area-inset-bottom)); right:var(--edge);
+  display:flex; align-items:center; gap:.1rem; padding:.18rem;
+  border:1px solid var(--gold); border-radius:99rem; background:#102D25; color:var(--light-gold);
+  box-shadow:0 .35rem 1.25rem #081B1890;
+}
+.music .button {
+  min-height:2.75rem; min-width:2.75rem; padding:.45rem .7rem;
+  border:0; border-radius:99rem; background:transparent; color:inherit;
+  box-shadow:none; translate:none; white-space:nowrap;
+}
+.music .button:is(:hover,:focus-visible,[aria-pressed="true"]) { background:#F1D58A27; box-shadow:none }
+.music .button:focus-visible { outline-color:var(--light-gold); outline-offset:1px }
+.music .music-mute { padding:0 }
+.music-pause-icon,.music-slash,
+.music[data-playing="true"] .music-play-icon,.music-mute[aria-pressed="true"] .music-waves { display:none }
+.music[data-playing="true"] .music-pause-icon,.music-mute[aria-pressed="true"] .music-slash { display:inline }
+.effects { position:fixed; inset:0; z-index:10; pointer-events:none; overflow:hidden }
+.spark { left:var(--x); top:var(--y); animation:spark .94s var(--phase,0ms) ease-out both }
+@keyframes spark { from { transform:scale(.4); opacity:1 } to { transform:translate(var(--dx),var(--dy)) scale(.2); opacity:0 } }
+.trail { position:absolute; opacity:0; width:6px; height:6px; border-radius:50%; background:var(--light-gold); box-shadow:0 0 9px 2px #F1D58A85 }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important }
+  html { scroll-behavior:auto }
+  .reveal,.draw,.button,.portrait { transition:opacity .24s!important; transform:none!important; filter:none!important }
+  .portrait-art,.portrait-image,.sway,.dust,.hero::before,.butterfly { transform:none!important }
+  .side-flowers { --flower-progress:1!important }
+  .side-flower { transition:none!important }
+  .waiting .draw { stroke-dashoffset:0 }
+}
+</style>
+</head>
+<body>
+<!-- Shared inline SVG artwork -->
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="portrait-gold" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#EBCA90" stop-opacity=".87"/>
+      <stop offset=".48" stop-color="#C09B63" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#C09B63" stop-opacity="0"/>
+    </linearGradient>
+    <path id="portrait-arch" d="M38 367V199c0-30 11-49 33-65 10-7 14-18 13-28 18-2 29-9 36-24 9-19 26-30 48-34 13-3 27-14 42-31 15 17 29 28 42 31 22 4 39 15 48 34 7 15 18 22 36 24-1 10 3 21 13 28 22 16 33 35 33 65v168"/>
+    <path id="eight-point-star" d="M0-10 2-3 7-7 4-1 10 0 4 1 7 7 2 3 0 10-2 3-7 7-4 1-10 0-4-1-7-7-2-3Z"/>
+    <symbol id="sprig" viewBox="0 0 100 68">
+      <path d="M4 61C20 51 33 43 51 40S77 29 95 8M25 49Q20 34 9 30M39 44q-4-15-12-21M53 40q8 10 17 11M66 33q1-16 12-25" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      <path d="M25 49Q6 46 9 30Q24 32 25 49M39 44Q24 42 27 23Q39 26 39 44M52 40q18-3 22 12-15 4-22-12M66 33Q62 16 78 8 80 23 66 33M80 24q4-17 17-20-1 15-17 20M35 45q13-6 20 7-14 3-20-7M18 53Q7 51 4 43q12 0 14 10" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width=".65"/>
+    </symbol>
+    <symbol id="butterfly-art" viewBox="0 0 54 44">
+      <path d="M26 24C20 4 5 2 4 8c-3 9 5 19 17 19-8 1-14 9-9 13 4 3 12-2 15-13C37 42 47 43 45 36c-2-6-7-8-13-9 11-1 21-11 18-19C48 2 34 7 28 24Z" fill="currentColor" fill-opacity=".34" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <path d="M9 10c6 0 12 6 16 14m20-14c-6 0-12 6-16 14M14 36c3 0 7-3 10-8m16 8c-3 0-7-3-10-8M27 34V22m0 0-4-5m4 5 4-5" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round"/>
+    </symbol>
+    <path id="bloom-petal" d="M36 37C22 32 19 16 30 9C34 7 38 7 42 9C53 16 50 32 36 37Z"/>
+    <g id="bloom-flower">
+      <use href="#bloom-petal"/>
+      <use href="#bloom-petal" transform="rotate(60 36 36)"/>
+      <use href="#bloom-petal" transform="rotate(120 36 36)"/>
+      <use href="#bloom-petal" transform="rotate(180 36 36)"/>
+      <use href="#bloom-petal" transform="rotate(240 36 36)"/>
+      <use href="#bloom-petal" transform="rotate(300 36 36)"/>
+    </g>
+    <symbol id="side-bouquet" viewBox="0 0 154 174">
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 171c26-16 44-43 47-69 2-17 7-31 16-41M27 160c32-10 63-26 77-55m-69 48c-2-22-9-48-25-61m42 30c19-3 39-15 52-27" fill="none" stroke-width="1.35"/>
+        <path d="M33 153c-17-6-24-18-23-31 13 3 22 13 23 31m10-12c10-14 25-17 41-13-10 12-28 16-41 13m9-17c-15-7-20-18-20-30 13 5 22 17 20 30m8-18c9-15 25-20 36-16-9 11-21 16-36 16m4-20c-10-6-13-17-10-26 10 7 13 16 10 26m23 42c8-16 24-22 37-19-8 12-22 17-37 19m12-18c-4-13 0-26 9-32 5 13 1 23-9 32" fill="currentColor" fill-opacity=".16" stroke-width=".85"/>
+        <path d="M10 92c-6-2-8-8-4-12 5 0 9 6 4 12m94 3c1-7 6-11 12-8 1 6-5 10-12 8" fill="var(--petal)" stroke-width=".7"/>
+      </g>
+      <svg x="36" y="8" width="78" height="78" viewBox="0 0 72 72">
+        <g class="opening-petals">
+          <g style="fill:var(--petal);stroke:var(--petal-edge);stroke-width:.8">
+            <use href="#bloom-flower"/>
+          </g>
+          <circle cx="36" cy="36" r="5.9" fill="#E7BC70" stroke="currentColor" stroke-width=".85"/>
+          <circle cx="36" cy="36" r="2" fill="currentColor"/>
+        </g>
+      </svg>
+    </symbol>
+    <symbol id="scrollwork" viewBox="0 0 280 32">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path pathLength="1" d="M2 13h97c17 0 24-9 16-11-6-2-8 4-3 5m-110 12h96c21 0 27 9 19 12-6 2-8-4-3-5"/>
+        <path pathLength="1" d="M278 13h-97c-17 0-24-9-16-11 6-2 8 4 3 5m110 12h-96c-21 0-27 9-19 12 6 2 8-4 3-5"/>
+        <path pathLength="1" d="M98 16c24 0 28-13 42-13s18 13 42 13c-24 0-28 13-42 13s-18-13-42-13zm33 0 9-7 9 7-9 7z"/>
+      </g>
+      <circle cx="140" cy="16" r="1.9" fill="currentColor"/>
+    </symbol>
+    <symbol id="corner" viewBox="0 0 44 44">
+      <path d="M3 42V3h39M7 31V7h24M8 23Q24 21 23 8Q13 11 13 19Q12 12 9 10m8 7q3-7 11-6m-18 0q1 12 7 15" fill="none" stroke="currentColor" stroke-width=".9"/>
+      <path d="M8 8h4l-4 4zM28 8l3-2 3 2-3 2zm-20 20 2 3-2 3-2-3z" fill="currentColor"/>
+    </symbol>
+    <symbol id="lantern" viewBox="0 0 60 108">
+      <path d="M30 0v23m0 4 4 7 11 7v7H15v-7l11-7zm-17 22h34l-5 31H18zm7 33h20l-5 7H25zm10 8v6m-8-72h16m-17 26 9-9 9 9-9 9zm9-9v-7m0 25v5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M20 52h20l-4 24H24z" fill="currentColor" opacity=".19"/>
+      <circle cx="30" cy="23" r="3" fill="none" stroke="currentColor"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 48 48">
+      <path d="M27 5a18 18 0 1 0 15 27A17 17 0 0 1 27 5Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="m34 8 2.5 5.1 5.5.7-4 4 1.1 5.4-5.1-2.6-5 2.6.9-5.4-4-4 5.5-.7z" fill="currentColor" opacity=".8"/>
+    </symbol>
+    <symbol id="calendar-icon" viewBox="0 0 32 32">
+      <path pathLength="1" d="M7 6h18q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V8q0-2 2-2zm3-3v6m12-6v6M5 12h22m-16 5h2m6 0h2m-10 4h2m6 0h2" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="clock-icon" viewBox="0 0 32 32">
+      <path pathLength="1" d="M28 16a12 12 0 1 1-24 0 12 12 0 1 1 24 0ZM16 8v8l5 3" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pin-icon" viewBox="0 0 32 32">
+      <path pathLength="1" d="M16 29S7 20.5 7 13a9 9 0 0 1 18 0c0 7.5-9 16-9 16zm3.2-16a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 1 0 6.4 0Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 0 · Invitation envelope -->
+<div class="intro pattern dark" id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation" hidden>
+  <a class="skip" href="#hero">Skip</a>
+  <button class="open-envelope" type="button">
+    <span class="envelope" aria-hidden="true">
+      <span class="flap"></span>
+      <span class="letter">
+        <img class="monogram" src="ss.png" width="3190" height="3167" alt="">
+        <span class="letter-title">Daawat-e-Walima</span>
+      </span>
+      <span class="pocket"></span>
+      <span class="seal">
+        <img class="monogram" src="ss.png" width="3190" height="3167" alt="">
+        <svg class="crack" viewBox="0 0 22 80"><path d="m14 0-7 24 10 12-12 11 5 16-7 17" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </span>
+    </span>
+    <span class="cap">Tap to open</span>
+  </button>
+</div>
+
+<div id="invitation">
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <main>
+    <!-- 1 · Hero and portrait -->
+    <header class="hero scene pattern dark" id="hero" data-color="#0F2A24">
+      <div class="frame" aria-hidden="true">
+        <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+        <svg class="corner br"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg>
+      </div>
+      <div class="sway" aria-hidden="true">
+        <svg class="lights" viewBox="0 0 800 110" preserveAspectRatio="xMidYMin meet">
+          <path d="M0 7Q140 82 266 5 400 76 534 5 673 81 800 7" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M28 21h.1m25 11h.1m27 9h.1m27 6h.1m28 1h.1m28-3h.1m28-5h.1m28-10h.1m27-13h.1m49 2h.1m28 12h.1m28 9h.1m28 4h.1m28 2h.1m28-3h.1m27-5h.1m28-11h.1m29-13h.1m48 1h.1m28 13h.1m28 10h.1m28 6h.1m28 2h.1m28-2h.1m27-5h.1m28-9h.1m27-12h.1" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+        </svg>
+        <svg class="hanging left" viewBox="0 0 60 108"><use href="#lantern"/></svg>
+        <svg class="hanging right" viewBox="0 0 60 108"><use href="#lantern"/></svg>
+      </div>
+      <div class="dust" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-caption">
+          <p class="hero-lead">
+            <span class="hero-invited">With love and joy</span>
+            <span class="hero-reception">You’re invited to the wedding reception of</span>
+          </p>
+          <h1 tabindex="-1" aria-label="Shahbaz &amp; Saba">
+            <span class="name">Shahbaz</span>
+            <span class="name-pair">
+              <svg class="amp" viewBox="0 0 47 52" aria-hidden="true">
+                <path class="draw" pathLength="1" d="M43 26c-7-2-11 2-14 8-6 12-16 15-22 10-8-7-3-15 10-21 9-4 14-10 10-15-5-7-15 0-14 8 1 10 13 24 22 28 4 2 8 1 10-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="name">Saba</span>
+            </span>
+          </h1>
+          <p class="hero-date cap"><time datetime="2027-02-03">3 February 2027</time></p>
+        </div>
+        <figure class="portrait">
+          <svg class="portrait-art" viewBox="0 0 420 430" aria-hidden="true">
+            <g fill="none" stroke="url(#portrait-gold)" stroke-linecap="round">
+              <use href="#portrait-arch" stroke-width="1.25"/>
+              <use href="#portrait-arch" transform="translate(11 12) scale(.948)" stroke-width=".75"/>
+              <path d="M22 283v-58m376 58v-58M31 310l-9 8-9-8 9-8zm376 0-9 8-9-8 9-8z" opacity=".64"/>
+            </g>
+            <g opacity=".64">
+              <use href="#sprig" x="4" y="240" width="146" height="100" transform="rotate(-53 77 291)"/>
+              <g transform="translate(420 0) scale(-1 1)">
+                <use href="#sprig" x="4" y="240" width="146" height="100" transform="rotate(-53 77 291)"/>
+              </g>
+            </g>
+            <g fill="currentColor">
+              <use href="#eight-point-star" transform="translate(210 8) scale(.63)"/>
+              <use href="#eight-point-star" transform="translate(39 157) scale(.49)" opacity=".8"/>
+              <use href="#eight-point-star" transform="translate(364 113) scale(.72)" opacity=".78"/>
+              <circle cx="25" cy="173" r="1.5" opacity=".63"/>
+              <circle cx="382" cy="129" r="1.5" opacity=".63"/>
+              <circle cx="96" cy="82" r="1.6" opacity=".49"/>
+              <circle cx="325" cy="82" r="1.6" opacity=".49"/>
+            </g>
+          </svg>
+          <div class="portrait-image">
+            <!-- Photo · replace couple.png beside this file. Keep the single combined transparent portrait. -->
+            <img src="couple.png" width="1049" height="1500" fetchpriority="high" alt="Illustration of Shahbaz in a navy suit and Saba in a teal outfit with gold embroidery">
+          </div>
+          <span class="butterfly portrait-butterfly" aria-hidden="true">
+            <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+          </span>
+        </figure>
+      </div>
+      <a class="scroll-cue" href="#hosts">scroll
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </header>
+
+    <div class="invitation-paper pattern">
+      <!-- 2 · Invitation text -->
+      <section class="invite scene section" id="hosts" aria-labelledby="host-title" data-color="#FBF7F0" data-reveal>
+        <span class="butterfly invite-butterfly" aria-hidden="true">
+          <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+        </span>
+        <div class="side-flowers" aria-hidden="true">
+          <svg class="side-flower left" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+          <svg class="side-flower right" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+        </div>
+        <div class="wrap">
+          <svg class="flourish" viewBox="0 0 280 32" aria-hidden="true"><use class="draw" href="#scrollwork"/></svg>
+          <p class="reveal soft"><i>With hearts full of Joy &amp; Gratitude</i></p>
+          <h2 class="reveal soft" id="host-title">Mrs. &amp; Mr. Motiur Rahman</h2>
+          <p class="reveal soft invitation-copy">request the pleasure of your company at the Daawat-e-Walima of their beloved son</p>
+        </div>
+      </section>
+
+      <!-- 3 · Meet the couple -->
+      <section class="couple scene section" aria-label="Meet the couple" data-color="#FBF7F0" data-reveal>
+        <span class="butterfly couple-butterfly" aria-hidden="true">
+          <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+        </span>
+        <div class="wrap couple-grid">
+          <article class="person groom reveal">
+            <p class="cap">Groom</p>
+            <h3>Shahbaz Rahman</h3>
+            <p>Son of Motiur Rahman, Mominpore, Kolkata</p>
+          </article>
+          <div class="joining reveal"><i>with</i></div>
+          <article class="person bride reveal">
+            <p class="cap">Bride</p>
+            <h3>Saba Naaz Parveen</h3>
+            <p>Daughter of Md Shamim, Dumri, Dhanbad</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4 · Reception details -->
+    <section class="details scene pattern dark section" aria-labelledby="details-title" data-color="#0F2A24" data-reveal>
+      <span class="butterfly details-butterfly" aria-hidden="true">
+        <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+      </span>
+      <div class="wrap">
+        <svg class="flourish" viewBox="0 0 280 32" aria-hidden="true"><use class="draw" href="#scrollwork"/></svg>
+        <h2 class="gold reveal" id="details-title">Programme</h2>
+        <div class="ticket reveal">
+          <div class="frame" aria-hidden="true">
+            <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+            <svg class="corner br"><use href="#corner"/></svg><svg class="corner bl"><use href="#corner"/></svg>
+          </div>
+          <dl>
+            <div><dt class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><use class="draw" href="#calendar-icon"/></svg>Date</dt>
+              <dd><time datetime="2027-02-03">Wednesday, 3rd of February, 2027</time></dd></div>
+            <div><dt class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><use class="draw" href="#clock-icon"/></svg>Time</dt>
+              <dd><time datetime="2027-02-03T20:00:00+05:30">8:00 PM</time></dd></div>
+            <div><dt class="cap"><svg viewBox="0 0 32 32" aria-hidden="true"><use class="draw" href="#pin-icon"/></svg>Venue</dt>
+              <dd>Green Cottage</dd></div>
+          </dl>
+        </div>
+        <dl class="count" id="countdown" aria-label="Time until the reception" hidden>
+          <div><dt>Days</dt><dd>00</dd></div><div><dt>Hours</dt><dd>00</dd></div>
+          <div><dt>Minutes</dt><dd>00</dd></div><div><dt>Seconds</dt><dd>00</dd></div>
+        </dl>
+        <p class="celebrate" role="status" hidden>Alhamdulillah, the celebration is here ✨</p>
+        <button class="button outline" id="calendar" type="button" hidden>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#calendar-icon"/></svg>Add to Calendar
+        </button>
+      </div>
+    </section>
+
+    <!-- 5 · Venue and decorative map -->
+    <section class="venue scene pattern section" aria-labelledby="venue-title" data-color="#FBF7F0" data-reveal>
+      <span class="butterfly venue-butterfly" aria-hidden="true">
+        <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+      </span>
+      <div class="side-flowers gold-flowers" aria-hidden="true">
+        <svg class="side-flower left" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+        <svg class="side-flower right" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+      </div>
+      <div class="wrap">
+        <svg class="flourish" viewBox="0 0 280 32" aria-hidden="true"><use class="draw" href="#scrollwork"/></svg>
+        <svg class="motif reveal" viewBox="0 0 48 48" aria-hidden="true"><use href="#moon"/></svg>
+        <h2 class="reveal" id="venue-title">Green Cottage</h2>
+        <address class="reveal">58, Kavi Mohammad Iqbal Rd, Kolkata, West Bengal 700023</address>
+        <svg class="map reveal" viewBox="0 0 480 240" aria-hidden="true">
+          <rect width="480" height="240" fill="#E9DCC4"/>
+          <path d="M0 17 105 0l30 49-85 63L0 86Zm333 149 78-22 69 23v73H364ZM277 0h123l-39 59-80-19Z" fill="#BECAB1"/>
+          <path d="M54 240c34-99 87-61 116-109C200 82 192 35 259 0M400 0c-28 44-56 67-54 104 4 63 61 63 98 136" fill="none" stroke="#D4C4A5" stroke-width="25"/>
+          <path d="m-12 139 134-26 102 23L355 93l140 3M101-10l29 89-1 62 53 105M287-10l-15 78 49 75-19 105M-5 197l141-33 79 22 102-12 70 14 99-23" fill="none" stroke="#FDF6E7" stroke-width="11"/>
+          <path d="m-12 139 134-26 102 23L355 93l140 3M101-10l29 89-1 62 53 105M287-10l-15 78 49 75-19 105M-5 197l141-33 79 22 102-12 70 14 99-23" fill="none" stroke="#977B55" stroke-width=".8" opacity=".52"/>
+          <circle class="pulse" cx="240" cy="130" r="24" fill="none" stroke="#876124" stroke-width="2"/>
+          <circle cx="240" cy="130" r="27" fill="#0F2A24" stroke="#B8924A" stroke-width="2"/>
+          <svg x="222" y="111" width="36" height="36" viewBox="0 0 32 32" color="#F1D58A"><use href="#pin-icon"/></svg>
+        </svg>
+        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Cottage%2C+58%2C+Kavi+Mohammad+Iqbal+Rd%2C+Kolkata%2C+West+Bengal+700023" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#pin-icon"/></svg>Get Directions
+        </a>
+      </div>
+    </section>
+
+    <!-- 6 · Blessings and RSVP -->
+    <section class="rsvp scene pattern section" aria-labelledby="rsvp-title" data-color="#F4E9E0" data-reveal>
+      <span class="butterfly rsvp-butterfly" aria-hidden="true">
+        <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+      </span>
+      <div class="wrap">
+        <svg class="flourish" viewBox="0 0 280 32" aria-hidden="true"><use class="draw" href="#scrollwork"/></svg>
+        <p class="blessing" id="blessing">Your gracious presence and blessings will make our joyous occasion truly memorable.</p>
+        <h2 class="reveal" id="rsvp-title">RSVP</h2>
+        <div class="contacts">
+          <article class="contact reveal">
+            <h3>Arbaz Rahman</h3><p>7003761347</p>
+            <div class="actions">
+              <a class="button outline" href="tel:+917003761347" aria-label="Call Arbaz Rahman">Call</a>
+              <a class="button" href="https://wa.me/917003761347?text=Assalamu%20Alaikum%2C%20I%27ll%20be%20attending%20the%20Walima%20on%203rd%20Feb%20%F0%9F%A4%8D" target="_blank" rel="noopener" aria-label="WhatsApp Arbaz Rahman">WhatsApp</a>
+            </div>
+          </article>
+          <article class="contact reveal">
+            <h3>Shahnawaz Rahman</h3><p>9330917851</p>
+            <div class="actions">
+              <a class="button outline" href="tel:+919330917851" aria-label="Call Shahnawaz Rahman">Call</a>
+              <a class="button" href="https://wa.me/919330917851?text=Assalamu%20Alaikum%2C%20I%27ll%20be%20attending%20the%20Walima%20on%203rd%20Feb%20%F0%9F%A4%8D" target="_blank" rel="noopener" aria-label="WhatsApp Shahnawaz Rahman">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7 · Family sign-off -->
+  <footer class="footer scene pattern dark section" data-color="#0A191C" data-reveal>
+    <span class="butterfly footer-butterfly" aria-hidden="true">
+      <svg viewBox="0 0 54 44"><use href="#butterfly-art"/></svg>
+    </span>
+    <div class="side-flowers" aria-hidden="true">
+      <svg class="side-flower left" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+      <svg class="side-flower right" viewBox="0 0 154 174"><use href="#side-bouquet"/></svg>
+    </div>
+    <svg class="flourish" viewBox="0 0 280 32" aria-hidden="true"><use class="draw" href="#scrollwork"/></svg>
+    <svg class="motif reveal" viewBox="0 0 48 48" aria-hidden="true"><use href="#moon"/></svg>
+    <p class="script reveal">With Love</p>
+    <h2 class="reveal">Rahman Family</h2>
+    <div class="footer-mark">
+      <img class="monogram" src="ss.png" width="3190" height="3167" alt="S and S emblem with Always and 31.01.2027" loading="lazy" decoding="async">
+    </div>
+    <p class="cap reveal">S &amp; S · Always</p>
+  </footer>
+
+  <!-- Music · play on request and keep the volume controls available while scrolling. -->
+  <audio id="audio" src="music.mp3" preload="none" loop></audio>
+  <div class="music" id="music" role="group" aria-label="Invitation music" hidden>
+    <button class="button" id="music-play" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="music-play-icon" d="M8 5v14l11-7z" fill="currentColor"/>
+        <path class="music-pause-icon" d="M9 6v12m6-12v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span id="music-play-label">Play music</span>
+    </button>
+    <button class="button music-mute" id="music-mute" type="button" aria-label="Mute music" aria-pressed="false" title="Mute music">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3.5 9h4l5-4.5v15l-5-4.5h-4z"/>
+        <path class="music-waves" d="M16 8.5a5 5 0 0 1 0 7m2.8-9.8a9 9 0 0 1 0 12.6"/>
+        <path class="music-slash" d="m16 9 5 6m0-6-5 6"/>
+      </svg>
+    </button>
+  </div>
+  <div class="effects" aria-hidden="true"></div>
+</div>
+<script>
+/* Envelope, focus and page entry */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+const root = document.documentElement;
+const shell = $('#invitation');
+const intro = $('#intro');
+const openButton = $('.open-envelope');
+const skip = $('.skip');
+const hero = $('#hero');
+const greeting = $('.hero-invited');
+const portrait = $('.portrait');
+const audio = $('#audio');
+const music = $('#music');
+const musicPlay = $('#music-play');
+const musicLabel = $('#music-play-label');
+const musicMute = $('#music-mute');
+const effects = $('.effects');
+let openingTimer, ready = false;
+
+function startHeroReveal() {
+  if (reduced.matches || hero.classList.contains('unveiling')) return;
+  const stage = hero.getBoundingClientRect();
+  const resting = greeting.getBoundingClientRect();
+  const centerX = stage.left + stage.width / 2;
+  const centerY = (Math.max(0,stage.top) + Math.min(innerHeight,stage.bottom)) / 2;
+  hero.style.setProperty('--greeting-x', centerX - resting.left - resting.width / 2 + 'px');
+  hero.style.setProperty('--greeting-y', centerY - resting.top - resting.height / 2 + 'px');
+  hero.classList.add('unveiling');
+}
+
+function enter(focusHeading = false, reveal = true) {
+  if (ready) return;
+  ready = true;
+  clearTimeout(openingTimer);
+  intro.hidden = true;
+  shell.inert = false;
+  root.classList.remove('locked');
+  hero.classList.add('ready');
+  if (reveal) startHeroReveal();
+  else hero.classList.remove('unveiling');
+  if (focusHeading) $('h1').focus({preventScroll:true});
+  music.hidden = Boolean(audio.error);
+  scheduleScroll();
+}
+
+openButton.addEventListener('click', () => {
+  if (reduced.matches) return enter(true);
+  if (intro.classList.contains('opening')) return;
+  intro.classList.add('opening');
+  openingTimer = setTimeout(() => enter(true), 2600);
+});
+intro.addEventListener('animationstart', event => {
+  if (event.target === intro && event.animationName === 'dissolve') startHeroReveal();
+});
+intro.addEventListener('animationend', event => {
+  if (event.target === intro && event.animationName === 'dissolve') enter(true);
+});
+skip.addEventListener('click', event => {
+  event.preventDefault();
+  enter(true,false);
+});
+intro.addEventListener('keydown', event => {
+  if (event.key === 'Escape') enter(true,false);
+  if (event.key !== 'Tab') return;
+  event.preventDefault();
+  (document.activeElement === openButton ? skip : openButton).focus();
+});
+
+/* CSS/IntersectionObserver reveals work independently of the CDN libraries. */
+const blessing = $('#blessing');
+const closing = blessing.textContent;
+const spoken = document.createElement('span');
+spoken.className = 'sr';
+spoken.textContent = closing;
+blessing.replaceChildren(spoken);
+closing.split(' ').forEach((word, index) => {
+  const ink = document.createElement('span');
+  ink.className = 'word reveal';
+  ink.setAttribute('aria-hidden', 'true');
+  ink.style.setProperty('--delay', index * 42 + 'ms');
+  ink.textContent = word;
+  blessing.append(ink, ' ');
+});
+
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(({target,isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.remove('waiting');
+      revealObserver.unobserve(target);
+    });
+  }, {rootMargin:'0px 0px -7% 0px'});
+  $$('[data-reveal]').forEach(group => {
+    $$('.reveal:not(.word)', group).forEach((item,index) => {
+      item.style.setProperty('--delay', Math.min(index * 95, 285) + 'ms');
+    });
+    if (group.getBoundingClientRect().top > innerHeight - 36) {
+      group.classList.add('waiting');
+      revealObserver.observe(group);
+    }
+  });
+  const layerObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.target.classList.toggle('out-of-view', !entry.isIntersecting));
+  });
+  $$('.scene').forEach(scene => layerObserver.observe(scene));
+}
+
+/* Optional Lenis and ScrollTrigger atmosphere. Native anchors stay usable. */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const scrub = gsap.timeline({
+      scrollTrigger:{trigger:hero,start:'top top',end:'bottom 10%',scrub:.55}
+    });
+    scrub.to('.hero-caption', {yPercent:-9,opacity:.58,ease:'none'}, 0);
+    if (!window.Lenis) return;
+    const lenis = new Lenis({autoRaf:true,anchors:true,smoothWheel:true,syncTouch:false});
+    lenis.on('scroll', ScrollTrigger.update);
+    return () => lenis.destroy();
+  });
+});
+
+/* Scroll progress, section colour, layered parallax and one footer burst */
+const scenes = $$('[data-color]');
+const sideFlowers = $$('.side-flowers');
+const theme = $('meta[name="theme-color"]');
+const progress = $('.progress i');
+let frame = 0, confettiDone = false;
+
+function scheduleScroll() {
+  if (!frame) frame = requestAnimationFrame(updateScroll);
+}
+
+function updateScroll() {
+  frame = 0;
+  const end = Math.max(1, root.scrollHeight - innerHeight);
+  const halfway = innerHeight / 2;
+  const current = scenes.find(scene => {
+    const rect = scene.getBoundingClientRect();
+    return rect.top <= halfway && rect.bottom > halfway;
+  });
+  if (ready && !reduced.matches) updateParallax();
+  progress.style.transform = 'scaleX(' + Math.min(1,Math.max(0,scrollY / end)) + ')';
+  if (current && theme.content !== current.dataset.color) theme.content = current.dataset.color;
+  if (ready && !confettiDone && scrollY >= end - 14 && !reduced.matches) {
+    confettiDone = true;
+    sparkle();
+  }
+}
+
+/* Use native scroll positions so the layers still move when a CDN is unavailable. */
+function updateParallax() {
+  const bounds = hero.getBoundingClientRect();
+  const flowers = sideFlowers.map(element => ({element, top:element.getBoundingClientRect().top}));
+  if (bounds.bottom > 0 && bounds.top < innerHeight && bounds.height > 0) {
+    const distance = Math.max(0, Math.min(1, -bounds.top / bounds.height));
+    hero.style.setProperty('--portrait-y', distance * 46 + 'px');
+    hero.style.setProperty('--portrait-art-y', distance * -34 + 'px');
+    hero.style.setProperty('--lantern-y', distance * 58 + 'px');
+    hero.style.setProperty('--texture-y', distance * -25 + 'px');
+    hero.style.setProperty('--dust-y', distance * -38 + 'px');
+  }
+  flowers.forEach(({element,top}) => {
+    const distance = (innerHeight * .95 - top) / Math.min(180, innerHeight * .3);
+    const bloomProgress = Math.max(0, Math.min(1,distance)).toFixed(3);
+    if (element.style.getPropertyValue('--flower-progress') !== bloomProgress) {
+      element.style.setProperty('--flower-progress', bloomProgress);
+    }
+  });
+}
+
+function sparkle() {
+  const burst = document.createDocumentFragment();
+  for (let index = 0; index < 24; index++) {
+    const spark = document.createElement('i');
+    const angle = index * Math.PI / 12;
+    const distance = 40 + Math.random() * 125;
+    spark.className = 'spark';
+    spark.style.cssText = '--x:50%;--y:70%;--size:' + (2 + Math.random() * 4) +
+      'px;--phase:' + (index % 6 * 28) + 'ms;--dx:' + Math.cos(angle) * distance +
+      'px;--dy:' + Math.sin(angle) * distance + 'px';
+    burst.append(spark);
+    setTimeout(() => spark.remove(), 1300);
+  }
+  effects.append(burst);
+}
+
+addEventListener('scroll', scheduleScroll, {passive:true});
+addEventListener('resize', scheduleScroll, {passive:true});
+
+/* Countdown and RFC 5545 calendar download */
+const eventTime = Date.parse('2027-02-03T20:00:00+05:30');
+const countdown = $('#countdown');
+const digits = $$('dd', countdown);
+const celebration = $('.celebrate');
+let clockTimer;
+
+function updateClock() {
+  const remaining = eventTime - Date.now();
+  if (remaining <= 0) {
+    countdown.hidden = true;
+    celebration.hidden = false;
+    return;
+  }
+  const seconds = Math.ceil(remaining / 1000);
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60, seconds % 60];
+  const rect = countdown.getBoundingClientRect();
+  digits.forEach((digit,index) => {
+    const value = String(values[index]).padStart(2, '0');
+    if (digit.textContent === value) return;
+    digit.textContent = value;
+    if (!reduced.matches && rect.bottom > 0 && rect.top < innerHeight) {
+      digit.animate([{opacity:.36,transform:'translateY(3px)'},{opacity:1,transform:'none'}], 240);
+    }
+  });
+  clockTimer = setTimeout(updateClock, (remaining % 1000 || 1000) + 12);
+}
+countdown.hidden = false;
+updateClock();
+document.addEventListener('visibilitychange', () => {
+  clearTimeout(clockTimer);
+  if (!document.hidden) updateClock();
+});
+
+const calendar = $('#calendar');
+calendar.hidden = false;
+calendar.addEventListener('click', () => {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const lines = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Walima Invitation//EN','CALSCALE:GREGORIAN',
+    'BEGIN:VTIMEZONE','TZID:Asia/Kolkata','BEGIN:STANDARD','DTSTART:19700101T000000',
+    'TZOFFSETFROM:+0530','TZOFFSETTO:+0530','TZNAME:IST','END:STANDARD','END:VTIMEZONE',
+    'BEGIN:VEVENT','UID:shahbaz-saba-20270203@walima.local','DTSTAMP:' + stamp,
+    'DTSTART;TZID=Asia/Kolkata:20270203T200000','SUMMARY:Daawat-e-Walima – Shahbaz & Saba',
+    'LOCATION:Green Cottage\\, 58\\, Kavi Mohammad Iqbal Rd\\, Kolkata\\,',
+    '  West Bengal 700023','END:VEVENT','END:VCALENDAR',''
+  ];
+  const file = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+  const url = URL.createObjectURL(file);
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'Daawat-e-Walima.ics';
+  document.body.append(download);
+  download.click();
+  download.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+
+/* Keep playback and mute separate so guests can silence the track without pausing. */
+function syncMusicControls() {
+  music.dataset.playing = String(!audio.paused);
+  musicLabel.textContent = audio.paused ? 'Play music' : 'Pause music';
+  musicMute.setAttribute('aria-pressed', String(audio.muted));
+  musicMute.title = audio.muted ? 'Unmute music' : 'Mute music';
+}
+
+audio.addEventListener('error', () => { music.hidden = true; });
+['play','pause','ended','volumechange'].forEach(type => audio.addEventListener(type, syncMusicControls));
+musicPlay.addEventListener('click', () => {
+  if (!audio.paused) return audio.pause();
+  audio.play().catch(syncMusicControls);
+});
+musicMute.addEventListener('click', () => {
+  audio.muted = !audio.muted;
+});
+
+/* Lightweight hero atmosphere, tilt and desktop pointer trail */
+if (!reduced.matches) {
+  const dust = $('.dust');
+  for (let index = 0; index < (fine.matches ? 29 : 22); index++) {
+    const mote = document.createElement('i');
+    if (index % 5 === 0) mote.className = 'petal';
+    mote.style.cssText = '--x:' + Math.random() * 100 + '%;--y:' + Math.random() * 100 +
+      '%;--size:' + (2 + Math.random() * 3) + 'px;--duration:' + (8 + Math.random() * 10) +
+      's;--phase:-' + Math.random() * 16 + 's';
+    dust.append(mote);
+  }
+}
+
+function tilt(x, y) {
+  if (reduced.matches || !ready || hero.classList.contains('out-of-view')) return;
+  portrait.style.setProperty('--rx', y + 'deg');
+  portrait.style.setProperty('--ry', x + 'deg');
+}
+hero.addEventListener('pointermove', event => {
+  if (fine.matches) tilt((event.clientX / innerWidth - .5) * 7, (.5 - event.clientY / innerHeight) * 6);
+}, {passive:true});
+hero.addEventListener('pointerleave', () => tilt(0,0));
+if ('DeviceOrientationEvent' in window) {
+  const limit = (value, max) => Math.max(-max, Math.min(max, value));
+  addEventListener('deviceorientation', event => {
+    if (!fine.matches && event.gamma != null && event.beta != null) {
+      tilt(limit(event.gamma / 9, 4), limit((event.beta - 35) / 12, 3));
+    }
+  }, {passive:true});
+}
+
+if (fine.matches && !reduced.matches) {
+  let index = 0, lastPoint = 0;
+  const trail = Array.from({length:7}, () => {
+    const dot = document.createElement('i');
+    dot.className = 'trail';
+    effects.append(dot);
+    return dot;
+  });
+  addEventListener('pointermove', event => {
+    if (!ready || reduced.matches || event.pointerType !== 'mouse' || event.timeStamp - lastPoint < 32) return;
+    lastPoint = event.timeStamp;
+    const dot = trail[index++ % trail.length];
+    dot.style.transform = 'translate3d(' + (event.clientX - 3) + 'px,' + (event.clientY - 3) + 'px,0)';
+    dot.getAnimations().forEach(animation => animation.cancel());
+    dot.animate([{opacity:.55,scale:1},{opacity:0,scale:.15}], 390);
+  }, {passive:true});
+}
+
+/* Tap ripples and subtle desktop attraction on guest controls */
+$$('.button').forEach(button => {
+  button.addEventListener('pointermove', event => {
+    if (!fine.matches || reduced.matches) return;
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty('--mx', (event.clientX - rect.left - rect.width / 2) * .09 + 'px');
+    button.style.setProperty('--my', (event.clientY - rect.top - rect.height / 2) * .12 + 'px');
+  }, {passive:true});
+  button.addEventListener('pointerleave', () => {
+    button.style.removeProperty('--mx');
+    button.style.removeProperty('--my');
+  });
+  button.addEventListener('click', event => {
+    if (reduced.matches) return;
+    const rect = button.getBoundingClientRect();
+    const ripple = document.createElement('i');
+    ripple.className = 'ripple';
+    ripple.setAttribute('aria-hidden','true');
+    ripple.style.left = (event.detail ? event.clientX - rect.left : rect.width / 2) + 'px';
+    ripple.style.top = (event.detail ? event.clientY - rect.top : rect.height / 2) + 'px';
+    button.append(ripple);
+    setTimeout(() => ripple.remove(), 680);
+  });
+});
+
+if (location.hash || scrollY > 20) {
+  enter(false,location.hash === '#hero' && scrollY <= 20);
+} else {
+  root.classList.add('locked');
+  shell.inert = true;
+  intro.hidden = false;
+  openButton.focus({preventScroll:true});
+}
+</script>
+</body>
+</html>
